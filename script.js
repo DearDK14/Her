@@ -8,18 +8,13 @@ const startBtn = document.getElementById("startBtn");
 // Start Journey
 // ==============================
 
-startBtn.addEventListener("click", () => {
+if (startBtn) {
+    startBtn.addEventListener("click", () => {
+        document.body.style.transition = "opacity 1.2s ease";
+        document.body.style.opacity = "0";
 
-    // Fade Out Effect
-    document.body.style.transition = "opacity 1.5s ease";
-    document.body.style.opacity = "0";
-
-    // Go to Next Page
-    setTimeout(() => {
-
-        
-        window.location.href = "pages/intro.html";
-
-    }, 1500);
-
-});
+        setTimeout(() => {
+            window.location.href = "pages/intro.html";
+        }, 1200);
+    });
+}
