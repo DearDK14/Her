@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Surprise 🎁</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style/gift.css">
+
+</head>
+
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="hearts"></div>
+
+    <!-- Sparkles -->
+    <div class="sparkles"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <h1>
+            One Last Surprise...
+        </h1>
+
+        <p>
+            This little gift was wrapped with lots of love.
+        </p>
+
+        <!-- Gift Box -->
+        <div id="giftBox" class="gift-box">
+
+            <div class="gift-lid"></div>
+
+            <div class="gift-body"></div>
+
+            <div class="gift-ribbon-v"></div>
+
+            <div class="gift-ribbon-h"></div>
+
+        </div>
+
+        <p class="instruction">
+            🎁 Click the gift to open it
+        </p>
+
+        <!-- Hidden Surprise -->
+        <div id="surprise" class="hidden">
+
+            <!-- Replace with your own photo -->
+            <img
+                src="../images/photo.jpg"
+                alt="Special Memory"
+                class="photo"
+            >
+
+            <h2>
+                ❤️ For Someone Truly Special ❤️
+            </h2>
+
+            <p class="quote">
+                "Every smile tells a story,
+                and today is all about yours."
+            </p>
+
+        </div>
+
+        <button id="messageBtn" style="display:none;">
+            💌 Read My Message
+        </button>
+
+    </div>
+
+    <script src="../js/gift.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,286 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(to bottom,#050816,#000000);
+
+    color:white;
+
+    position:relative;
+
+    opacity:0;
+
+    transition:opacity 1.5s ease;
+
+}
+
+/* ===========================
+   STARS
+=========================== */
+
+.stars{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background-image:
+        radial-gradient(white 1px, transparent 1px);
+
+    background-size:70px 70px;
+
+    opacity:.4;
+
+    animation:twinkle 4s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.2;
+    }
+
+    to{
+        opacity:.8;
+    }
+
+}
+
+/* ===========================
+   MOON
+=========================== */
+
+.moon{
+
+    position:absolute;
+
+    top:60px;
+    right:80px;
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:#f8f8d8;
+
+    box-shadow:
+        0 0 20px rgba(255,255,220,.5),
+        0 0 60px rgba(255,255,220,.4),
+        0 0 120px rgba(255,255,220,.2);
+
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+
+    z-index:10;
+
+    text-align:center;
+
+    width:80%;
+
+    animation:fadeIn 2s ease;
+
+}
+
+/* ===========================
+   HELLO
+=========================== */
+
+.hello{
+
+    color:#cccccc;
+
+    letter-spacing:3px;
+
+    font-size:18px;
+
+    margin-bottom:25px;
+
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+h1{
+
+    font-size:56px;
+
+    line-height:1.4;
+
+    font-weight:700;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,.2);
+
+}
+
+/* ===========================
+   MESSAGE
+=========================== */
+
+.message{
+
+    margin-top:30px;
+
+    color:#dddddd;
+
+    font-size:22px;
+
+    font-weight:300;
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+button{
+
+    margin-top:60px;
+
+    padding:18px 50px;
+
+    border:none;
+
+    border-radius:40px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:linear-gradient(135deg,#ff9800,#ff4081);
+
+    transition:.4s;
+
+    box-shadow:
+        0 0 20px rgba(255,64,129,.5);
+
+}
+
+button:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+        0 0 35px rgba(255,64,129,.8),
+        0 0 60px rgba(255,152,0,.6);
+
+}
+
+/* ===========================
+   BOTTOM TEXT
+=========================== */
+
+.bottom-text{
+
+    position:absolute;
+
+    bottom:25px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:#999;
+
+    font-size:14px;
+
+    letter-spacing:2px;
+
+}
+
+/* ===========================
+   ANIMATION
+=========================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+    .moon{
+
+        width:80px;
+        height:80px;
+
+        right:30px;
+
+        top:30px;
+
+    }
+
+    h1{
+
+        font-size:36px;
+
+    }
+
+    .message{
+
+        font-size:18px;
+
+    }
+
+    button{
+
+        padding:15px 35px;
+
+        font-size:16px;
+
+    }
+
+}

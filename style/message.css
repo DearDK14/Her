@@ -1,0 +1,357 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(to bottom,#050816,#000814,#000000);
+
+    color:white;
+
+    position:relative;
+
+}
+
+/* ===========================
+   STARS
+=========================== */
+
+.stars{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background-image:
+    radial-gradient(white 1px,transparent 1px);
+
+    background-size:70px 70px;
+
+    opacity:.35;
+
+    animation:twinkle 4s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+    from{
+
+        opacity:.2;
+
+    }
+
+    to{
+
+        opacity:.8;
+
+    }
+
+}
+
+/* ===========================
+   MOON
+=========================== */
+
+.moon{
+
+    position:absolute;
+
+    top:50px;
+
+    right:70px;
+
+    width:110px;
+
+    height:110px;
+
+    border-radius:50%;
+
+    background:#f8f8d8;
+
+    box-shadow:
+    0 0 20px rgba(255,255,200,.5),
+    0 0 60px rgba(255,255,200,.3);
+
+}
+
+/* ===========================
+   FLOATING HEARTS
+=========================== */
+
+.hearts::before,
+.hearts::after{
+
+    content:"❤️";
+
+    position:absolute;
+
+    font-size:28px;
+
+    animation:heartFloat 8s linear infinite;
+
+}
+
+.hearts::before{
+
+    left:12%;
+
+    bottom:-40px;
+
+}
+
+.hearts::after{
+
+    right:15%;
+
+    bottom:-60px;
+
+    animation-delay:3s;
+
+}
+
+@keyframes heartFloat{
+
+    from{
+
+        transform:translateY(0);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-110vh);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+
+    width:80%;
+
+    max-width:850px;
+
+    text-align:center;
+
+    z-index:10;
+
+    animation:fadeIn 2s ease;
+
+}
+
+/* ===========================
+   HEADING
+=========================== */
+
+.heading{
+
+    font-size:42px;
+
+    margin-bottom:35px;
+
+    color:#ffd6e8;
+
+    text-shadow:
+    0 0 12px rgba(255,182,193,.6);
+
+}
+
+/* ===========================
+   LETTER
+=========================== */
+
+.letter{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(8px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+    0 0 25px rgba(255,255,255,.08);
+
+}
+
+/* ===========================
+   TYPEWRITER TEXT
+=========================== */
+
+#typewriter{
+
+    white-space:pre-line;
+
+    line-height:1.9;
+
+    font-size:19px;
+
+    color:#f3f3f3;
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+button{
+
+    margin-top:35px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:18px;
+
+    background:linear-gradient(
+    135deg,
+    #ff5fa2,
+    #ffb347);
+
+    transition:.4s;
+
+    box-shadow:
+    0 0 20px rgba(255,100,150,.5);
+
+}
+
+button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 35px rgba(255,100,150,.8);
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    position:absolute;
+
+    bottom:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:#bbbbbb;
+
+    font-size:15px;
+
+    letter-spacing:1px;
+
+}
+
+/* ===========================
+   FADE IN
+=========================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+    .heading{
+
+        font-size:30px;
+
+    }
+
+    #typewriter{
+
+        font-size:16px;
+
+    }
+
+    .letter{
+
+        padding:25px;
+
+    }
+
+    .moon{
+
+        width:80px;
+
+        height:80px;
+
+        right:20px;
+
+        top:20px;
+
+    }
+
+}
+#restartBtn{
+
+    display:none;
+
+    opacity:0;
+
+}

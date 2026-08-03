@@ -1,0 +1,404 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+
+    position:relative;
+
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+
+    text-align:center;
+
+    z-index:10;
+
+    animation:fadeIn 1.5s ease;
+
+}
+
+h1{
+
+    color:white;
+
+    font-size:50px;
+
+    margin-bottom:15px;
+
+    text-shadow:0 0 15px rgba(255,255,255,.6);
+
+}
+
+p{
+
+    color:white;
+
+    font-size:20px;
+
+}
+
+/* ===========================
+   GIFT BOX
+=========================== */
+
+.gift-box{
+
+    position:relative;
+
+    width:180px;
+
+    height:180px;
+
+    margin:60px auto;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+.gift-box:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* Gift Body */
+
+.gift-body{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:180px;
+
+    height:130px;
+
+    background:#ff4d6d;
+
+    border-radius:10px;
+
+}
+
+/* Gift Lid */
+
+.gift-lid{
+
+    position:absolute;
+
+    top:20px;
+
+    left:-10px;
+
+    width:200px;
+
+    height:40px;
+
+    background:#ff758f;
+
+    border-radius:8px;
+
+    transition:.8s;
+
+}
+
+/* Vertical Ribbon */
+
+.gift-ribbon-v{
+
+    position:absolute;
+
+    left:82px;
+
+    width:16px;
+
+    height:180px;
+
+    background:gold;
+
+}
+
+/* Horizontal Ribbon */
+
+.gift-ribbon-h{
+
+    position:absolute;
+
+    top:70px;
+
+    width:180px;
+
+    height:16px;
+
+    background:gold;
+
+}
+
+/* ===========================
+   PHOTO
+=========================== */
+
+.photo{
+
+    width:220px;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    margin-top:40px;
+
+    border:5px solid white;
+
+    box-shadow:0 0 30px rgba(255,255,255,.6);
+
+}
+
+/* Hidden */
+
+.hidden{
+
+    display:none;
+
+}
+
+/* Quote */
+
+.quote{
+
+    margin-top:20px;
+
+    font-style:italic;
+
+    color:white;
+
+    max-width:600px;
+
+    margin-left:auto;
+
+    margin-right:auto;
+
+    line-height:1.6;
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+button{
+
+    margin-top:35px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:linear-gradient(135deg,#ff006e,#ffbe0b);
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 0 20px rgba(255,0,110,.4);
+
+}
+
+button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 0 35px rgba(255,0,110,.7);
+
+}
+
+/* ===========================
+   HEARTS
+=========================== */
+
+.hearts::before,
+.hearts::after{
+
+    content:"❤️";
+
+    position:absolute;
+
+    font-size:28px;
+
+    animation:floatHeart 6s linear infinite;
+
+}
+
+.hearts::before{
+
+    left:15%;
+
+    bottom:-40px;
+
+}
+
+.hearts::after{
+
+    right:15%;
+
+    bottom:-80px;
+
+    animation-delay:2s;
+
+}
+
+@keyframes floatHeart{
+
+    from{
+
+        transform:translateY(0);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-110vh);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ===========================
+   SPARKLES
+=========================== */
+
+.sparkles{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    background-image:
+        radial-gradient(white 1px, transparent 1px);
+
+    background-size:80px 80px;
+
+    opacity:.35;
+
+}
+
+/* ===========================
+   FADE IN
+=========================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+    h1{
+
+        font-size:34px;
+
+    }
+
+    p{
+
+        font-size:18px;
+
+    }
+
+    .gift-box{
+
+        transform:scale(.85);
+
+    }
+
+    .photo{
+
+        width:180px;
+        height:180px;
+
+    }
+
+}
+/* Hidden Surprise */
+
+#surprise{
+
+    opacity:0;
+
+    transition:opacity 1.5s;
+
+}
+
+/* Message Button */
+
+#messageBtn{
+
+    display:none;
+
+    opacity:0;
+
+}

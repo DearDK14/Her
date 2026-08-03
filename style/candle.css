@@ -1,0 +1,339 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(to bottom,#02030d,#000000);
+
+    color:white;
+
+    position:relative;
+
+}
+
+/* ===========================
+   STARS
+=========================== */
+
+.stars{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background-image:
+    radial-gradient(white 1px,transparent 1px);
+
+    background-size:70px 70px;
+
+    opacity:.35;
+
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+
+    position:relative;
+
+    z-index:10;
+
+    text-align:center;
+
+}
+
+.container h1{
+
+    font-size:50px;
+
+    margin-bottom:20px;
+
+}
+
+.container p{
+
+    color:#d8d8d8;
+
+    margin-bottom:70px;
+
+    font-size:20px;
+
+}
+
+/* ===========================
+   CANDLE AREA
+=========================== */
+
+.candle-area{
+
+    position:relative;
+
+    width:120px;
+
+    height:260px;
+
+    margin:auto;
+
+}
+
+/* ===========================
+   FLAME
+=========================== */
+
+.flame{
+
+    position:absolute;
+
+    top:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:28px;
+
+    height:50px;
+
+    background:linear-gradient(
+    to top,
+    orange,
+    yellow,
+    white);
+
+    border-radius:50% 50% 50% 50%;
+
+    filter:blur(.4px);
+
+    box-shadow:
+    0 0 20px orange,
+    0 0 40px yellow,
+    0 0 80px gold;
+
+    animation:flicker .2s infinite alternate;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+@keyframes flicker{
+
+    from{
+
+        transform:translateX(-50%) scale(1);
+
+    }
+
+    to{
+
+        transform:translateX(-50%) scale(1.08);
+
+    }
+
+}
+
+/* ===========================
+   WICK
+=========================== */
+
+.wick{
+
+    position:absolute;
+
+    top:45px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:4px;
+
+    height:18px;
+
+    background:black;
+
+}
+
+/* ===========================
+   CANDLE
+=========================== */
+
+.candle{
+
+    position:absolute;
+
+    bottom:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:70px;
+
+    height:180px;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+    to right,
+    #ffffff,
+    #ececec,
+    #ffffff);
+
+    cursor:pointer;
+
+    box-shadow:
+
+    inset -6px 0 10px rgba(0,0,0,.15),
+
+    0 0 15px rgba(255,255,255,.2);
+
+}
+
+/* Wax Top */
+
+.candle::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-8px;
+
+    left:0;
+
+    width:70px;
+
+    height:18px;
+
+    background:#ffffff;
+
+    border-radius:50%;
+
+}
+
+/* Wax Drops */
+
+.candle::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:15px;
+
+    top:30px;
+
+    width:10px;
+
+    height:40px;
+
+    background:#f6f6f6;
+
+    border-radius:20px;
+
+}
+
+/* ===========================
+   GLOW
+=========================== */
+
+.glow{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    background:radial-gradient(circle,
+    rgba(255,180,50,.28),
+    transparent 70%);
+
+    opacity:0;
+
+    transition:1.5s;
+
+    pointer-events:none;
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+bbutton{
+
+    margin-top:70px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:40px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:linear-gradient(
+    135deg,
+    #ff9800,
+    #ff4081);
+
+    box-shadow:
+    0 0 25px rgba(255,80,80,.45);
+
+    opacity:0;
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.container h1{
+
+    font-size:35px;
+
+}
+
+.container p{
+
+    font-size:18px;
+
+}
+
+}
