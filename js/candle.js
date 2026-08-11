@@ -1,8 +1,6 @@
-// ======================================
-// Candle Page JavaScript
-// ======================================
+// CANDLE PAGE JAVASCRIPT
 
-// Elements
+// ELEMENTS
 const candle = document.getElementById("candle");
 const flame = document.getElementById("flame");
 const glow = document.getElementById("glow");
@@ -10,10 +8,7 @@ const continueBtn = document.getElementById("continueBtn");
 
 let isLit = false;
 
-// =============================
-// Light the Candle
-// =============================
-
+// LIGHT THE CANDLE
 candle.addEventListener("click", () => {
 
     // Prevent multiple clicks
@@ -37,35 +32,22 @@ candle.addEventListener("click", () => {
 
     // Show Continue Button
     setTimeout(() => {
-
         continueBtn.style.display = "inline-block";
-
         continueBtn.style.opacity = "0";
-
         continueBtn.style.transition = "opacity 1s";
 
         setTimeout(() => {
             continueBtn.style.opacity = "1";
         }, 100);
-
     }, 2500);
-
 });
 
-// =============================
-// Continue
-// =============================
-
+// CONTINUE
 continueBtn.addEventListener("click", () => {
-
     document.body.style.transition = "opacity 1.5s";
-
     document.body.style.opacity = "0";
 
     setTimeout(() => {
-
         window.location.href = "celebration.html";
-
-    },1500);
-
+    }, 1500);
 });

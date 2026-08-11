@@ -2,82 +2,66 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Happy Birthday 🎉</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <title>Happy Birthday</title>
 
     <link rel="stylesheet" href="../style/celebration.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- Floating Balloons -->
-    <div class="balloons">
-        <div class="balloon red"></div>
-        <div class="balloon blue"></div>
-        <div class="balloon yellow"></div>
-        <div class="balloon green"></div>
-        <div class="balloon pink"></div>
-    </div>
+    <audio id="bgMusic" src="../music/the-rose.mpeg" autoplay loop></audio>
 
-    <!-- Fairy Lights -->
-    <div class="lights"></div>
+    <!-- BACKGROUND -->
+    <div class="background"></div>
 
-    <!-- Confetti Container -->
-    <div id="confetti"></div>
+    <!-- FLOATING BALLOONS -->
+    <img src="../images/balloon1.png" class="balloon balloon1">
+    <img src="../images/balloon2.png" class="balloon balloon2">
+    <img src="../images/balloon3.png" class="balloon balloon3">
+    <img src="../images/balloon4.png" class="balloon balloon4">
 
-    <!-- Main Content -->
+    <!-- MAIN CONTENT -->
     <div class="container">
 
-        <h1 class="title">
-            🎉 Happy Birthday 🎉
-        </h1>
+        <h1>Happy Birthday</h1>
 
-        <p class="subtitle">
+        <h2>To my lovely friend</h2>
+
+        <p class="message">
             Today is all about you.
             <br>
             Let's celebrate this beautiful day!
         </p>
 
-        <!-- Cake -->
-        <div class="cake-container">
+        <!-- CAKE -->
+        <img
+            src="../images/cake.png"
+            id="cake"
+            class="cake"
+            alt="Birthday Cake"
+        >
 
-            <div id="cake" class="cake">
-
-                <div class="cake-top"></div>
-
-                <div class="cake-middle"></div>
-
-                <div class="cake-bottom"></div>
-
-                <div class="cream"></div>
-
-                <div class="candles">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-
-            </div>
-
-        </div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
 
         <p class="instruction">
-            🎂 Click the cake to cut it
+            Click the Cake to Cut It
         </p>
 
-        <button id="nextBtn" style="display:none;">
-            🎁 Open Your Gift
-        </button>
+        <button id="continueBtn">Continue →</button>
 
     </div>
 
+    <!-- CONFETTI CONTAINER -->
+    <div id="confetti"></div>
+
     <script src="../js/celebration.js"></script>
+    <script src="../js/music.js"></script>
 
 </body>
 

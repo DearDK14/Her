@@ -2,82 +2,35 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Only for you</title>
 
-    <title>Your Surprise 🎁</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="../style/gift.css">
-
 </head>
 
 <body>
 
-    <!-- Floating Hearts -->
-    <div class="hearts"></div>
+    <audio id="bgMusic" src="../music/the-rose.mpeg" autoplay loop></audio>
 
-    <!-- Sparkles -->
-    <div class="sparkles"></div>
-
-    <!-- Main Container -->
+    <!-- MAIN CONTAINER -->
     <div class="container">
 
-        <h1>
-            One Last Surprise...
-        </h1>
+        <h1>One Last</h1>
 
-        <p>
-            This little gift was wrapped with lots of love.
-        </p>
-
-        <!-- Gift Box -->
-        <div id="giftBox" class="gift-box">
-
-            <div class="gift-lid"></div>
-
-            <div class="gift-body"></div>
-
-            <div class="gift-ribbon-v"></div>
-
-            <div class="gift-ribbon-h"></div>
-
-        </div>
-
-        <p class="instruction">
-            🎁 Click the gift to open it
-        </p>
-
-        <!-- Hidden Surprise -->
-        <div id="surprise" class="hidden">
-
-            <!-- Replace with your own photo -->
-            <img
-                src="../images/photo.jpg"
-                alt="Special Memory"
-                class="photo"
-            >
-
-            <h2>
-                ❤️ For Someone Truly Special ❤️
-            </h2>
-
-            <p class="quote">
-                "Every smile tells a story,
-                and today is all about yours."
-            </p>
-
-        </div>
-
-        <button id="messageBtn" style="display:none;">
-            💌 Read My Message
+        <!-- OPEN GIFT BUTTON -->
+        <button id="messageBtn" class="open-gift-btn">
+            Click the gift to open it
         </button>
 
     </div>
 
     <script src="../js/gift.js"></script>
+    <script src="../js/music.js"></script>
 
 </body>
 

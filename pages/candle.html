@@ -2,56 +2,78 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Light the Candle 🕯️</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../style/candle.css">
 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- Background Stars -->
-    <div class="stars"></div>
+    <audio id="bgMusic" src="../music/the-rose.mpeg" autoplay loop></audio>
 
-    <!-- Main Container -->
+    <!-- BACKGROUND -->
+    <div class="background"></div>
+
+    <!-- WARM LIGHT -->
+    <div id="glow" class="glow"></div>
+
+    <!-- MAIN CONTAINER -->
     <div class="container">
 
         <h1>Make a Wish...</h1>
 
-        <p>
-            Every celebration begins with a little light.
-        </p>
+        <p>A small effort just to make you smile ❤️</p>
 
-        <!-- Candle -->
-        <div class="candle-area">
+        <!-- CANDLE SCENE -->
+        <div class="scene">
 
-            <!-- Flame -->
-            <div id="flame" class="flame hidden"></div>
+            <!-- SMOKE -->
+            <div id="smoke" class="smoke hidden">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
 
-            <!-- Wick -->
+            <!-- FLAME -->
+            <div id="flame" class="flame hidden">
+                <div class="flame-outer"></div>
+                <div class="flame-middle"></div>
+                <div class="flame-inner"></div>
+            </div>
+
+            <!-- WICK -->
             <div class="wick"></div>
 
-            <!-- Candle -->
-            <div id="candle" class="candle"></div>
+            <!-- CANDLE -->
+            <div id="candle" class="candle">
+
+                <!-- MELTED WAX -->
+                <div class="drip drip1"></div>
+                <div class="drip drip2"></div>
+                <div class="drip drip3"></div>
+                <div class="drip drip4"></div>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table"></div>
+
+            <!-- SHADOW -->
+            <div class="shadow"></div>
 
         </div>
 
-        <button id="continueBtn" style="display:none;">
-            Continue →
-        </button>
+        <!-- CONTINUE BUTTON -->
+        <button id="continueBtn">Continue →</button>
 
     </div>
 
-    <!-- Glow Effect -->
-    <div id="glow" class="glow"></div>
-
     <script src="../js/candle.js"></script>
+    <script src="../js/music.js"></script>
 
 </body>
 

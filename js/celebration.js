@@ -1,116 +1,52 @@
-// =========================================
-// Celebration Page JavaScript
-// =========================================
-
-// Elements
 const cake = document.getElementById("cake");
-const nextBtn = document.getElementById("nextBtn");
-const title = document.querySelector(".title");
-const subtitle = document.querySelector(".subtitle");
+const button = document.getElementById("continueBtn");
+const balloons = document.querySelectorAll(".balloon");
+const confetti = document.getElementById("confetti");
 
-let cakeCut = false;
+let clicked = false;
 
-// =========================================
-// Cake Click
-// =========================================
+// CAKE CLICK
+cake.onclick = () => {
+    if (clicked) return;
 
-cake.addEventListener("click", () => {
+    clicked = true;
 
-    if(cakeCut) return;
+    // CAKE ANIMATION
+    cake.classList.add("cut");
 
-    cakeCut = true;
+    // BALLOONS FLY
+    balloons.forEach(balloon => {
+        balloon.classList.add("fly");
+    });
 
-    // Cake Animation
-    cake.style.transform = "scale(1.08) rotate(-2deg)";
-    cake.style.transition = "0.5s";
-
-    // Change Text
-    title.innerHTML = "🎉 Hooray! 🎉";
-    subtitle.innerHTML = "May your life be filled with happiness, love and success.";
-
-    // Confetti
-    createConfetti();
-
-    // Show Button
-    setTimeout(() => {
-
-        nextBtn.style.display = "inline-block";
-
-        nextBtn.style.opacity = "0";
-
-        nextBtn.style.transition = "opacity 1s";
-
-        setTimeout(() => {
-            nextBtn.style.opacity = "1";
-        },100);
-
-    },1500);
-
-});
-
-// =========================================
-// Next Page
-// =========================================
-
-nextBtn.addEventListener("click",()=>{
-
-    document.body.style.transition="opacity 1.5s";
-
-    document.body.style.opacity="0";
-
-    setTimeout(()=>{
-
-        window.location.href="gift.html";
-
-    },1500);
-
-});
-
-// =========================================
-// Confetti Effect
-// =========================================
-
-function createConfetti(){
-
-    for(let i=0;i<150;i++){
-
-        let confetti=document.createElement("div");
-
-        confetti.className="confetti";
-
-        confetti.style.left=Math.random()*100+"vw";
-
-        confetti.style.top="-20px";
-
-        confetti.style.background=getRandomColor();
-
-        confetti.style.animationDuration=(2+Math.random()*3)+"s";
-
-        document.body.appendChild(confetti);
-
-        setTimeout(()=>{
-            confetti.remove();
-        },5000);
-
-    }
-
-}
-
-// =========================================
-// Random Colors
-// =========================================
-
-function getRandomColor(){
-
-    const colors=[
-        "#ff006e",
-        "#ffd60a",
-        "#3a86ff",
-        "#06d6a0",
-        "#ffffff",
-        "#ff9f1c"
+    // CONFETTI
+    const colors = [
+        "#ff4d88",
+        "#FFD700",
+        "#4CAF50",
+        "#00BCD4",
+        "#9C27B0",
+        "#FF9800"
     ];
 
-    return colors[Math.floor(Math.random()*colors.length)];
+    for (let i = 0; i < 180; i++) {
+        const piece = document.createElement("div");
 
-}
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = Math.random() * 2 + "s";
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        confetti.appendChild(piece);
+    }
+
+    // CONTINUE BUTTON
+    setTimeout(() => {
+        button.classList.add("show");
+    }, 1500);
+};
+
+button.onclick = () => {
+    window.location.href = "gift.html";
+};

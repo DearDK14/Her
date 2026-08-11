@@ -1,13 +1,7 @@
-// ==============================
 // Get Button
-// ==============================
-
 const startBtn = document.getElementById("startBtn");
 
-// ==============================
 // Start Journey
-// ==============================
-
 if (startBtn) {
     startBtn.addEventListener("click", () => {
         document.body.style.transition = "opacity 1.2s ease";

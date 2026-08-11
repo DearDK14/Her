@@ -1,19 +1,13 @@
-/* ===========================
-   MESSAGES
-=========================== */
-
+// MESSAGES
 const messages = [
-    "ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು! ",
-    "ನನ್ನ ಪ್ರೀತಿಯ ಗೆಳತಿ ❤️ ",
-    "ಯಾವಾಗಲೂ ಖುಷಿಯಾಗಿ ಇರು",
+    "Many more happy returns of the day! 🎉",
+    "To my lovely friend, wishing you a day filled with love and joy! 💖",
+    "shy like a star but bright like a diamond! ✨",
     "Just one more star to go...",
     "The best part begins now!"
 ];
 
-/* ===========================
-   ELEMENTS
-=========================== */
-
+// ELEMENTS
 const stars = document.querySelectorAll(".star");
 const lines = document.querySelectorAll(".line");
 const messageBox = document.getElementById("messageBox");
@@ -21,16 +15,10 @@ const continueBtn = document.getElementById("continueBtn");
 
 let currentStar = 0;
 
-/* ===========================
-   INITIAL STATE
-=========================== */
-
+// INITIAL STATE
 stars[0].classList.add("active");
 
-/* ===========================
-   STAR CLICK
-=========================== */
-
+// STAR CLICK
 stars.forEach((star, index) => {
 
     star.addEventListener("click", () => {
@@ -71,10 +59,7 @@ stars.forEach((star, index) => {
 
 });
 
-/* ===========================
-   CONTINUE BUTTON
-=========================== */
-
+// CONTINUE BUTTON
 continueBtn.addEventListener("click", () => {
 
     document.body.style.transition = "opacity 1s";
@@ -82,7 +67,10 @@ continueBtn.addEventListener("click", () => {
 
     setTimeout(() => {
 
-        const targetPage = window.location.pathname.includes("/pages/") ? "candle.html" : "pages/candle.html";
+        const targetPage = window.location.pathname.includes("/pages/")
+            ? "candle.html"
+            : "pages/candle.html";
+
         window.location.href = targetPage;
 
     }, 1000);

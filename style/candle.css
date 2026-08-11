@@ -1,339 +1,723 @@
-/* ===========================
-   RESET
-=========================== */
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
-/* ===========================
-   BODY
-=========================== */
+/* BODY */
 
-body{
-
-    height:100vh;
-
-    overflow:hidden;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    background:linear-gradient(to bottom,#02030d,#000000);
-
-    color:white;
-
-    position:relative;
-
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top, #1a2342 0%, #0a1026 45%, #02040d 100%);
+    color: #ffffff;
+    position: relative;
 }
 
-/* ===========================
-   STARS
-=========================== */
+/* BACKGROUND */
 
-.stars{
-
-    position:absolute;
-
-    width:100%;
-    height:100%;
-
+.background {
+    position: fixed;
+    inset: 0;
     background-image:
-    radial-gradient(white 1px,transparent 1px);
-
-    background-size:70px 70px;
-
-    opacity:.35;
-
+        radial-gradient(rgba(255, 255, 255, .35) 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: .18;
+    z-index: 0;
 }
 
-/* ===========================
-   CONTAINER
-=========================== */
+/* WARM LIGHT */
 
-.container{
-
-    position:relative;
-
-    z-index:10;
-
-    text-align:center;
-
+.glow {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 190, 70, .45) 0%,
+            rgba(255, 150, 40, .18) 25%,
+            transparent 65%
+        );
+    opacity: 0;
+    transition: 1.5s;
+    pointer-events: none;
+    z-index: 1;
 }
 
-.container h1{
+/* MAIN CONTAINER */
 
-    font-size:50px;
-
-    margin-bottom:20px;
-
+.container {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
 }
 
-.container p{
-
-    color:#d8d8d8;
-
-    margin-bottom:70px;
-
-    font-size:20px;
-
+.container h1 {
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    color: #fff;
 }
 
-/* ===========================
-   CANDLE AREA
-=========================== */
-
-.candle-area{
-
-    position:relative;
-
-    width:120px;
-
-    height:260px;
-
-    margin:auto;
-
+.container p {
+    font-size: 22px;
+    color: #d9d9d9;
+    margin-bottom: 35px;
 }
 
-/* ===========================
-   FLAME
-=========================== */
+/* SCENE */
 
-.flame{
+.scene {
+    position: relative;
+    width: 240px;
+    height: 420px;
+    margin: auto;
+}
 
-    position:absolute;
+/* WOODEN TABLE */
 
-    top:0;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-    width:28px;
-
-    height:50px;
-
-    background:linear-gradient(
-    to top,
-    orange,
-    yellow,
-    white);
-
-    border-radius:50% 50% 50% 50%;
-
-    filter:blur(.4px);
-
+.table {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 22px;
+    border-radius: 12px;
+    background:
+        linear-gradient(
+            to bottom,
+            #9b6533,
+            #6d3f18,
+            #4d2a10
+        );
     box-shadow:
-    0 0 20px orange,
-    0 0 40px yellow,
-    0 0 80px gold;
-
-    animation:flicker .2s infinite alternate;
-
+        inset 0 2px 4px rgba(255, 255, 255, .15),
+        inset 0 -4px 6px rgba(0, 0, 0, .35),
+        0 18px 30px rgba(0, 0, 0, .45);
 }
 
-.hidden{
+/* WOOD GRAIN */
 
-    display:none;
-
+.table::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, .05) 0px,
+            rgba(255, 255, 255, .05) 4px,
+            transparent 4px,
+            transparent 4px
+        );
+    opacity: .35;
 }
 
-@keyframes flicker{
+/* CANDLE SHADOW */
 
-    from{
+.shadow {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 28px;
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(0, 0, 0, .45),
+            transparent 70%
+        );
+    filter: blur(6px);
+}
 
-        transform:translateX(-50%) scale(1);
+/* CONTINUE BUTTON */
 
+#continueBtn {
+    margin-top: 10px;
+    padding: 14px 42px;
+    border: none;
+    border-radius: 40px;
+    font-size: 18px;
+    font-weight: 60;
+    cursor: pointer;
+    background:
+        radial-gradient(circle at top, #1a2342 0%, #0a1026 45%, #02040d 100%);
+    color: #fff;
+    display: none;
+    transition: .3s;
+}
+
+#continueBtn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow:
+        0 0 25px rgba(255, 160, 60, .45);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .container h1 {
+        font-size: 36px;
     }
 
-    to{
-
-        transform:translateX(-50%) scale(1.08);
-
+    .container p {
+        font-size: 18px;
+        margin-bottom: 50px;
     }
 
+    .scene {
+        transform: scale(.9);
+    }
 }
 
-/* ===========================
-   WICK
-=========================== */
+/* CANDLE BODY */
 
-.wick{
-
-    position:absolute;
-
-    top:45px;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-    width:4px;
-
-    height:18px;
-
-    background:black;
-
-}
-
-/* ===========================
-   CANDLE
-=========================== */
-
-.candle{
-
-    position:absolute;
-
-    bottom:0;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-    width:70px;
-
-    height:180px;
-
-    border-radius:12px;
-
-    background:linear-gradient(
-    to right,
-    #ffffff,
-    #ececec,
-    #ffffff);
-
-    cursor:pointer;
-
+.candle {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78px;
+    height: 220px;
+    border-radius: 18px;
+    cursor: pointer;
+    background:
+        linear-gradient(
+            90deg,
+            #f6f6f6 0%,
+            #ffffff 12%,
+            #ededed 25%,
+            #ffffff 42%,
+            #f7f7f7 60%,
+            #e5e5e5 82%,
+            #ffffff 100%
+        );
     box-shadow:
-
-    inset -6px 0 10px rgba(0,0,0,.15),
-
-    0 0 15px rgba(255,255,255,.2);
-
+        inset -10px 0 14px rgba(0, 0, 0, .12),
+        inset 10px 0 12px rgba(255, 255, 255, .55),
+        inset 0 -10px 10px rgba(0, 0, 0, .08),
+        0 18px 30px rgba(0, 0, 0, .25);
 }
 
-/* Wax Top */
+/* WAX TOP */
 
-.candle::before{
-
-    content:"";
-
-    position:absolute;
-
-    top:-8px;
-
-    left:0;
-
-    width:70px;
-
-    height:18px;
-
-    background:#ffffff;
-
-    border-radius:50%;
-
-}
-
-/* Wax Drops */
-
-.candle::after{
-
-    content:"";
-
-    position:absolute;
-
-    left:15px;
-
-    top:30px;
-
-    width:10px;
-
-    height:40px;
-
-    background:#f6f6f6;
-
-    border-radius:20px;
-
-}
-
-/* ===========================
-   GLOW
-=========================== */
-
-.glow{
-
-    position:absolute;
-
-    width:100%;
-
-    height:100%;
-
-    background:radial-gradient(circle,
-    rgba(255,180,50,.28),
-    transparent 70%);
-
-    opacity:0;
-
-    transition:1.5s;
-
-    pointer-events:none;
-
-}
-
-/* ===========================
-   BUTTON
-=========================== */
-
-bbutton{
-
-    margin-top:70px;
-
-    padding:15px 40px;
-
-    border:none;
-
-    border-radius:40px;
-
-    font-size:18px;
-
-    cursor:pointer;
-
-    color:white;
-
-    background:linear-gradient(
-    135deg,
-    #ff9800,
-    #ff4081);
-
+.candle::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    width: 100%;
+    height: 24px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #ffffff 0%,
+            #f2f2f2 70%,
+            #dddddd 100%
+        );
     box-shadow:
-    0 0 25px rgba(255,80,80,.45);
-
-    opacity:0;
-
+        inset 0 -4px 6px rgba(0, 0, 0, .12),
+        0 2px 5px rgba(255, 255, 255, .4);
 }
 
-/* ===========================
-   MOBILE
-=========================== */
+/* WAX REFLECTION */
 
-@media(max-width:768px){
-
-.container h1{
-
-    font-size:35px;
-
+.candle::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    width: 8px;
+    height: 185px;
+    border-radius: 10px;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, .85),
+            rgba(255, 255, 255, .08)
+        );
+    filter: blur(.5px);
 }
 
-.container p{
+/* WICK */
 
-    font-size:18px;
-
+.wick {
+    position: absolute;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 22px;
+    border-radius: 5px;
+    background:
+        linear-gradient(
+            #000,
+            #4a4a4a,
+            #000
+        );
+    z-index: 6;
 }
 
+/* MELTED WAX */
+
+.drip {
+    position: absolute;
+    background: #fbfbfb;
+    border-radius: 20px;
+    box-shadow:
+        inset -1px 0 2px rgba(0, 0, 0, .08);
+}
+
+/* LEFT FRONT */
+
+.drip1 {
+    left: 12px;
+    top: 20px;
+    width: 12px;
+    height: 95px;
+}
+
+/* RIGHT LONG */
+
+.drip2 {
+    right: 10px;
+    top: 34px;
+    width: 10px;
+    height: 120px;
+}
+
+/* CENTER */
+
+.drip3 {
+    left: 34px;
+    top: 55px;
+    width: 9px;
+    height: 75px;
+}
+
+/* SMALL */
+
+.drip4 {
+    right: 25px;
+    top: 15px;
+    width: 8px;
+    height: 55px;
+}
+
+/* WAX DROP ENDS */
+
+.drip::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fafafa;
+}
+
+/* FLAME CONTAINER */
+
+.flame {
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 78px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.hidden {
+    display: none;
+}
+
+/* OUTER FLAME */
+
+.flame-outer {
+    position: absolute;
+    left: 2px;
+    bottom: 0;
+    width: 38px;
+    height: 68px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #ffd27a 0%,
+            #ff9800 45%,
+            #ff5e00 100%
+        );
+    border-radius: 50% 50% 45% 45%;
+    clip-path: polygon(
+        50% 0%,
+        78% 18%,
+        95% 45%,
+        82% 78%,
+        50% 100%,
+        18% 78%,
+        5% 45%,
+        22% 18%
+    );
+    filter: blur(2px);
+    box-shadow:
+        0 0 18px #ff9800,
+        0 0 40px #ff9800,
+        0 0 70px rgba(255, 180, 0, .55);
+}
+
+/* MIDDLE FLAME */
+
+.flame-middle {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    width: 26px;
+    height: 48px;
+    background:
+        radial-gradient(
+            ellipse,
+            #fff9b0,
+            #ffd54f,
+            #ffb300
+        );
+    border-radius: 50% 50% 45% 45%;
+    clip-path: polygon(
+        50% 0%,
+        78% 18%,
+        95% 45%,
+        82% 78%,
+        50% 100%,
+        18% 78%,
+        5% 45%,
+        22% 18%
+    );
+}
+
+/* INNER FLAME */
+
+.flame-inner {
+    position: absolute;
+    left: 15px;
+    bottom: 18px;
+    width: 12px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    filter: blur(.5px);
+    box-shadow:
+        0 0 10px white,
+        0 0 25px white;
+}
+
+/* FLAME ANIMATION */
+
+.flame {
+    animation:
+        flameMove .18s infinite alternate,
+        flameGlow 2s infinite ease-in-out;
+}
+
+@keyframes flameMove {
+    0% {
+        transform:
+            translateX(-50%)
+            rotate(-2deg)
+            scaleY(1);
+    }
+
+    25% {
+        transform:
+            translateX(-50%)
+            rotate(1deg)
+            scaleY(1.05);
+    }
+
+    50% {
+        transform:
+            translateX(-50%)
+            rotate(-1deg)
+            scaleY(.96);
+    }
+
+    75% {
+        transform:
+            translateX(-50%)
+            rotate(2deg)
+            scaleY(1.08);
+    }
+
+    100% {
+        transform:
+            translateX(-50%)
+            rotate(-2deg)
+            scaleY(1);
+    }
+}
+
+@keyframes flameGlow {
+    0% {
+        filter:
+            brightness(.9);
+    }
+
+    50% {
+        filter:
+            brightness(1.2);
+    }
+
+    100% {
+        filter:
+            brightness(.95);
+    }
+}
+
+/* LIGHT AROUND FLAME */
+
+.flame::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 210, 120, .55),
+            rgba(255, 170, 60, .18),
+            transparent 70%
+        );
+    filter: blur(10px);
+    animation:
+        lightPulse 2s infinite;
+    z-index: -1;
+}
+
+@keyframes lightPulse {
+    0% {
+        transform:
+            translateX(-50%)
+            scale(.95);
+        opacity: .7;
+    }
+
+    50% {
+        transform:
+            translateX(-50%)
+            scale(1.08);
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateX(-50%)
+            scale(.95);
+        opacity: .7;
+    }
+}
+
+/* AMBIENT LIGHT */
+
+.glow.active {
+    opacity: 1;
+    animation: roomGlow 3s ease-in-out infinite;
+}
+
+@keyframes roomGlow {
+    0% {
+        opacity: .75;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: .8;
+    }
+}
+
+/* CONTINUE BUTTON */
+
+#continueBtn {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity .8s ease,
+        transform .8s ease,
+        box-shadow .4s;
+}
+
+#continueBtn.show {
+    display: inline-block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#continueBtn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 0 20px rgba(255, 180, 80, .45),
+        0 0 45px rgba(255, 140, 0, .35);
+}
+
+/* OPTIONAL SMOKE */
+
+.smoke {
+    position: absolute;
+    left: 50%;
+    top: -25px;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 90px;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.smoke.show {
+    opacity: 1;
+}
+
+.smoke span {
+    position: absolute;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(220, 220, 220, .5);
+    filter: blur(4px);
+    animation: smokeRise 3s linear forwards;
+}
+
+.smoke span:nth-child(1) {
+    left: 8px;
+    animation-delay: 0s;
+}
+
+.smoke span:nth-child(2) {
+    left: 16px;
+    animation-delay: .4s;
+}
+
+.smoke span:nth-child(3) {
+    left: 24px;
+    animation-delay: .8s;
+}
+
+@keyframes smokeRise {
+    0% {
+        transform:
+            translateY(0)
+            scale(.5);
+        opacity: .8;
+    }
+
+    50% {
+        opacity: .45;
+    }
+
+    100% {
+        transform:
+            translateY(-90px)
+            translateX(12px)
+            scale(2.2);
+        opacity: 0;
+    }
+}
+
+/* CANDLE HOVER */
+
+.candle {
+    transition:
+        transform .35s,
+        box-shadow .35s;
+}
+
+.candle:hover {
+    transform:
+        translateX(-50%)
+        scale(1.02);
+    box-shadow:
+        inset -10px 0 14px rgba(0, 0, 0, .12),
+        inset 10px 0 10px rgba(255, 255, 255, .45),
+        0 20px 45px rgba(255, 210, 120, .25);
+}
+
+/* SCENE ANIMATION */
+
+.scene {
+    animation:
+        floatScene 4s ease-in-out infinite;
+}
+
+@keyframes floatScene {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* TEXT FADE-IN */
+
+.container h1,
+.container p {
+    animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .scene {
+        transform: scale(.82);
+    }
+
+    .container h1 {
+        font-size: 34px;
+    }
+
+    .container p {
+        font-size: 18px;
+    }
+
+    #continueBtn {
+        padding: 12px 28px;
+        font-size: 16px;
+    }
 }
