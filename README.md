@@ -105,3 +105,7 @@ This project is a small effort to make someone's birthday a little more special.
 Instead of sending only a simple birthday message, you can create a small interactive surprise and share it as a website.
 
 **A little surprise can create a big smile. ❤️**
+
+##  Birthday Wish
+
+Check out the birthday wish website: [Birthday Wish Website](https://birthday-wish-to.netlify.app)
